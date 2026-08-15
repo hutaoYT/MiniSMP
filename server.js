@@ -2,259 +2,148 @@ const express = require("express");
 const path = require("path");
 
 const app = express();
-const PORT = 3000;
 
-// =====================================
-// DÁN WEBHOOK DISCORD CỦA MÀY VÀO ĐÂY
-// =====================================
+// Render sẽ tự cung cấp PORT
+const PORT = process.env.PORT || 3000;
 
-const DISCORD_WEBHOOK = "https://discord.com/api/webhooks/1537844579716309043/LzIglaxzUkcjMsqk7d14HvcEf8sqxUwRl5p0JuGsdKxVTcpY7PWCZHJ9GwXxammHzrtj";
+// Webhook Discord lấy từ Environment Variable
+const DISCORD_WEBHOOK = process.env.DISCORD_WEBHOOK || "";
 
-// =====================================
-// WEBSITE
-// =====================================
-
+// Middleware
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-app.use(
-    express.static(
-        path.join(__dirname, "public")
-    )
-);
+// Serve website
+app.use(express.static(path.join(__dirname, "public")));
 
+// Trang chủ
 app.get("/", (req, res) => {
-    res.sendFile(
-        path.join(
-            __dirname,
-            "public",
-            "index.html"
-        )
-    );
+    res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 
+// Health check cho Render
+app.get("/health", (req, res) => {
+    res.json({
+        status: "ok",
+        website: "MiniSMP",
+        uptime: process.uptime()
+    });
+});
 
-// =====================================
-// DONATE API
-// =====================================
-
-app.post("/api/donate", async (req, res) => {
+// Test Discord webhook
+app.get("/api/discord-test", async (req, res) => {
+    if (!DISCORD_WEBHOOK) {
+        return res.status(500).json({
+            success: false,
+            message: "Chưa cấu hình DISCORD_WEBHOOK"
+        });
+    }
 
     try {
+        const response = await fetch(DISCORD_WEBHOOK, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                content: "🟢 MiniSMP Web đã kết nối Discord thành công!"
+            })
+        });
 
-        const {
-            packageName,
-            carrier,
-            seri,
-            transactionCode
-        } = req.body;
-
-
-        // Kiểm tra dữ liệu
-        if (
-            !seri ||
-            !transactionCode
-        ) {
-
-            return res.status(400).json({
-                success: false,
-                message:
-                    "Thiếu Seri hoặc mã giao dịch."
-            });
-
-        }
-
-
-        // Kiểm tra webhook
-        if (
-            DISCORD_WEBHOOK ===
-            "WEBHOOK_MOI_CUA_MAY"
-        ) {
+        if (!response.ok) {
+            const text = await response.text();
 
             return res.status(500).json({
                 success: false,
-                message:
-                    "Chưa cài Discord Webhook."
+                message: "Discord webhook lỗi",
+                error: text
             });
-
         }
-
-
-        // =====================================
-        // NỘI DUNG GỬI DISCORD
-        // =====================================
-
-        const discordMessage = {
-
-            username:
-                "MiniSMP Donate",
-
-            embeds: [
-
-                {
-
-                    title:
-                        "💎 DONATE MỚI",
-
-                    color:
-                        5793266,
-
-                    fields: [
-
-                        {
-                            name:
-                                "🎁 Gói Donate",
-
-                            value:
-                                String(
-                                    packageName ||
-                                    "Không xác định"
-                                ),
-
-                            inline: true
-                        },
-
-
-                        {
-                            name:
-                                "📱 Nhà mạng",
-
-                            value:
-                                String(
-                                    carrier ||
-                                    "Không xác định"
-                                ),
-
-                            inline: true
-                        },
-
-
-                        {
-                            name:
-                                "🔢 Seri",
-
-                            value:
-                                String(seri),
-
-                            inline: false
-                        },
-
-
-                        {
-                            name:
-                                "🧾 Mã giao dịch",
-
-                            value:
-                                String(
-                                    transactionCode
-                                ),
-
-                            inline: false
-                        }
-
-                    ],
-
-
-                    footer: {
-
-                        text:
-                            "MiniSMP Donate System"
-
-                    },
-
-
-                    timestamp:
-                        new Date().toISOString()
-
-                }
-
-            ]
-
-        };
-
-
-        // =====================================
-        // GỬI SANG DISCORD
-        // =====================================
-
-        const response =
-            await fetch(
-                DISCORD_WEBHOOK,
-                {
-
-                    method: "POST",
-
-                    headers: {
-
-                        "Content-Type":
-                            "application/json"
-
-                    },
-
-                    body:
-                        JSON.stringify(
-                            discordMessage
-                        )
-
-                }
-            );
-
-
-        if (!response.ok) {
-
-            throw new Error(
-                `Discord HTTP ${response.status}`
-            );
-
-        }
-
-
-        // =====================================
-        // TRẢ KẾT QUẢ CHO WEBSITE
-        // =====================================
 
         res.json({
-
             success: true,
-
-            message:
-                "Đã gửi yêu cầu."
-
+            message: "Đã gửi tin nhắn tới Discord!"
         });
-
 
     } catch (error) {
-
-        console.error(
-            "Lỗi:",
-            error
-        );
-
+        console.error("Discord error:", error);
 
         res.status(500).json({
-
             success: false,
-
-            message:
-                "Không thể gửi yêu cầu."
-
+            message: "Không thể kết nối Discord"
         });
-
     }
-
 });
 
-
-// =====================================
-// START SERVER
-// =====================================
-
-app.listen(
-    PORT,
-    () => {
-
-        console.log(
-            `MiniSMP đang chạy tại http://localhost:${PORT}`
-        );
-
+// API gửi thông báo Discord
+app.post("/api/discord", async (req, res) => {
+    if (!DISCORD_WEBHOOK) {
+        return res.status(500).json({
+            success: false,
+            message: "Chưa cấu hình DISCORD_WEBHOOK"
+        });
     }
-);
+
+    const { message } = req.body;
+
+    if (!message) {
+        return res.status(400).json({
+            success: false,
+            message: "Thiếu message"
+        });
+    }
+
+    try {
+        const response = await fetch(DISCORD_WEBHOOK, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                content: String(message).slice(0, 2000)
+            })
+        });
+
+        if (!response.ok) {
+            const text = await response.text();
+
+            return res.status(500).json({
+                success: false,
+                message: "Discord từ chối request",
+                error: text
+            });
+        }
+
+        res.json({
+            success: true
+        });
+
+    } catch (error) {
+        console.error("Discord webhook error:", error);
+
+        res.status(500).json({
+            success: false,
+            message: "Lỗi kết nối Discord"
+        });
+    }
+});
+
+// 404
+app.use((req, res) => {
+    res.status(404).send("404 - Không tìm thấy trang");
+});
+
+// Error handler
+app.use((err, req, res, next) => {
+    console.error(err);
+
+    res.status(500).json({
+        success: false,
+        message: "Internal Server Error"
+    });
+});
+
+// Chạy server
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`MiniSMP đang chạy tại port ${PORT}`);
+});
