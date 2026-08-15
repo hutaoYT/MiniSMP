@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MiniSMP | Minecraft Server</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <span>MINI</span>SMP
+        </div>
+
+        <div class="nav-links">
+            <a href="#home">Trang chủ</a>
+            <a href="#about">Giới thiệu</a>
+            <a href="#rules">Luật</a>
+            <a href="#donate">Donate</a>
+            <a href="#contact">Liên hệ</a>
+        </div>
+
+        <a href="#donate" class="nav-donate">
+            💎 Donate
+        </a>
+
+    </nav>
+
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                🟢 SERVER ĐANG HOẠT ĐỘNG
+            </div>
+
+            <h1>
+                MINI<span>SMP</span>
+            </h1>
+
+            <p>
+                Tham gia thế giới Minecraft sinh tồn,
+                xây dựng, chiến đấu và tạo nên câu chuyện
+                của riêng bạn.
+            </p>
+
+            <div class="server-ip">
+
+                <div>
+                    <small>SERVER IP</small>
+
+                    <strong id="serverIP">
+                        play.minismp.online
+                    </strong>
+                </div>
+
+                <button onclick="copyIP()">
+                    📋 Copy IP
+                </button>
+
+            </div>
+
+            <div class="buttons">
+
+                <a
+                    class="btn discord"
+                    href="https://discord.gg/VcXgvExe9X"
+                    target="_blank"
+                >
+                    💬 Discord
+                </a>
+
+                <a
+                    class="btn donate"
+                    href="#donate"
+                >
+                    💎 Donate ngay
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+
+        <div class="title">
+
+            <span>MINI SMP</span>
+
+            <h2>
+                Khám phá server
+            </h2>
+
+            <p>
+                MiniSMP dành cho những người muốn
+                chơi SMP cùng cộng đồng.
+            </p>
+
+        </div>
+
+
+        <div class="cards">
+
+            <div class="card">
+                <b>🌍</b>
+
+                <h3>
+                    Thế giới mở
+                </h3>
+
+                <p>
+                    Khám phá và xây dựng căn cứ
+                    của riêng bạn.
+                </p>
+            </div>
+
+
+            <div class="card">
+                <b>⚔️</b>
+
+                <h3>
+                    PvP
+                </h3>
+
+                <p>
+                    Chiến đấu và chứng minh
+                    sức mạnh của bạn.
+                </p>
+            </div>
+
+
+            <div class="card">
+                <b>🤝</b>
+
+                <h3>
+                    Cộng đồng
+                </h3>
+
+                <p>
+                    Lập team và cùng nhau phát triển server.
+                </p>
+            </div>
+
+
+            <div class="card">
+                <b>🔥</b>
+
+                <h3>
+                    Sự kiện
+                </h3>
+
+                <p>
+                    Sự kiện và phần thưởng hấp dẫn.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- RULES -->
+    <section id="rules" class="section dark">
+
+        <div class="title">
+
+            <span>
+                SERVER RULES
+            </span>
+
+            <h2>
+                Luật chơi
+            </h2>
+
+        </div>
+
+
+        <div class="rules">
+
+            <div>
+                <b>01</b>
+
+                <span>
+                    <strong>
+                        Không Hack / Cheat
+                    </strong>
+
+                    Không sử dụng phần mềm gian lận.
+                </span>
+            </div>
+
+
+            <div>
+                <b>02</b>
+
+                <span>
+                    <strong>
+                        Không Toxic
+                    </strong>
+
+                    Tôn trọng người chơi khác.
+                </span>
+            </div>
+
+
+            <div>
+                <b>03</b>
+
+                <span>
+                    <strong>
+                        Không phá server
+                    </strong>
+
+                    Không grief hoặc cố tình phá hoại.
+                </span>
+            </div>
+
+
+            <div>
+                <b>04</b>
+
+                <span>
+                    <strong>
+                        Chơi công bằng
+                    </strong>
+
+                    Hãy fair-play và tôn trọng cộng đồng.
+                </span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DONATE -->
+    <section id="donate" class="section">
+
+        <div class="title">
+
+            <span>
+                SUPPORT THE SERVER
+            </span>
+
+            <h2>
+                💎 Donate
+            </h2>
+
+            <p>
+                Chọn gói donate và nhà mạng,
+                sau đó nhập mã giao dịch.
+            </p>
+
+        </div>
+
+
+        <!-- GÓI DONATE -->
+        <h3 class="select-title">
+            Chọn gói Donate
+        </h3>
+
+
+        <div class="donate-grid">
+
+            <button
+                class="donate-card package active"
+                data-package="VIP"
+            >
+
+                <div>🥉</div>
+
+                <h3>VIP</h3>
+
+                <strong>20.000đ</strong>
+
+                <p>
+                    Prefix VIP<br>
+                    Kit VIP<br>
+                    Ưu tiên hỗ trợ
+                </p>
+
+            </button>
+
+
+            <button
+                class="donate-card package"
+                data-package="MVP"
+            >
+
+                <div>🥇</div>
+
+                <h3>MVP</h3>
+
+                <strong>50.000đ</strong>
+
+                <p>
+                    Tất cả VIP<br>
+                    Prefix MVP<br>
+                    Kit MVP
+                </p>
+
+            </button>
+
+
+            <button
+                class="donate-card package"
+                data-package="MVP+"
+            >
+
+                <div>💎</div>
+
+                <h3>MVP+</h3>
+
+                <strong>100.000đ</strong>
+
+                <p>
+                    Tất cả MVP<br>
+                    Prefix MVP+<br>
+                    Quyền đặc biệt
+                </p>
+
+            </button>
+
+        </div>
+
+
+        <!-- NHÀ MẠNG -->
+        <h3 class="select-title carrier-title">
+            Chọn nhà mạng
+        </h3>
+
+
+        <div class="carriers">
+
+            <button
+                class="carrier active"
+                data-carrier="Viettel"
+            >
+                <span>📱</span>
+                Viettel
+            </button>
+
+
+            <button
+                class="carrier"
+                data-carrier="VinaPhone"
+            >
+                <span>📱</span>
+                VinaPhone
+            </button>
+
+
+            <button
+                class="carrier"
+                data-carrier="MobiFone"
+            >
+                <span>📱</span>
+                MobiFone
+            </button>
+
+
+            <button
+                class="carrier"
+                data-carrier="Vietnamobile"
+            >
+                <span>📱</span>
+                Vietnamobile
+            </button>
+
+
+            <button
+                class="carrier"
+                data-carrier="Gmobile"
+            >
+                <span>📱</span>
+                Gmobile
+            </button>
+
+
+            <button
+                class="carrier"
+                data-carrier="iTel"
+            >
+                <span>📱</span>
+                iTel
+            </button>
+
+
+            <button
+                class="carrier"
+                data-carrier="Wintel"
+            >
+                <span>📱</span>
+                Wintel
+            </button>
+
+
+            <button
+                class="carrier"
+                data-carrier="VNSKY"
+            >
+                <span>📱</span>
+                VNSKY
+            </button>
+
+
+            <button
+                class="carrier"
+                data-carrier="Local"
+            >
+                <span>📱</span>
+                Local
+            </button>
+
+        </div>
+
+
+        <!-- FORM -->
+        <div class="form-box">
+
+            <h3>
+                🧾 Thông tin giao dịch
+            </h3>
+
+
+            <div class="selected-info">
+
+                Gói:
+                <strong id="selectedPackage">
+                    VIP
+                </strong>
+
+                &nbsp; • &nbsp;
+
+                Nhà mạng:
+                <strong id="selectedCarrier">
+                    Viettel
+                </strong>
+
+            </div>
+
+
+            <label for="seri">
+                Seri
+            </label>
+
+            <input
+                id="seri"
+                type="text"
+                placeholder="Nhập Seri..."
+                autocomplete="off"
+            >
+
+
+            <label for="transactionCode">
+                Mã giao dịch
+            </label>
+
+            <input
+                id="transactionCode"
+                type="text"
+                placeholder="Nhập mã giao dịch..."
+                autocomplete="off"
+            >
+
+
+            <button id="submitButton">
+                TIẾP TỤC
+            </button>
+
+
+            <p id="status"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+
+        <h2>
+            Tham gia MiniSMP ngay!
+        </h2>
+
+        <p>
+            Kết nối với cộng đồng của chúng tôi trên Discord.
+        </p>
+
+        <a
+            class="discord big"
+            href="https://discord.com/"
+            target="_blank"
+        >
+            💬 THAM GIA DISCORD
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="logo">
+            <span>MINI</span>SMP
+        </div>
+
+        <p>
+            © 2026 MiniSMP. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
